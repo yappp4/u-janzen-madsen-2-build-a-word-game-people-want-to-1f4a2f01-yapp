@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
-// CHAINFALL — config: the numbers that tune the game. One place, so the
-// whole game can be rebalanced by editing this file alone.
+// CHAINFALL — tuning: every number that balances the game lives here,
+// so the whole feel can be rebalanced by editing this file alone.
+// Three hooks stack on the chain rule: CASCADE (cleared tiles drop and
+// pay), FEVER (a chain of 5 doubles every point for 12 seconds), and
+// gold tiles (a dropped tile worth double its letter).
 export const GAME_NAME = 'CHAINFALL';
 export const VIEW_WIDTH = 1280;
 export const VIEW_HEIGHT = 720;
@@ -13,20 +16,32 @@ export const TILE_GAP = 8;
 export const BOARD_X = 56;
 export const BOARD_Y = 118;
 
-// A round lasts 90 seconds; letters fall faster as the round goes on.
+// A round lasts 90 seconds; letters fall faster as the round runs out.
 export const ROUND_SECONDS = 90;
-export const DROP_START_MS = 1600;
-export const DROP_END_MS = 550;
-export const DROP_MIN_MS = 420;
+export const DROP_START_MS = 1500;
+export const DROP_END_MS = 500;
+export const DROP_MIN_MS = 400;
 
-// Words: at least 3 letters, at most 7 (the tray is only so wide).
+// Words: at least 3 letters, at most 8.
 export const MIN_WORD = 3;
-export const MAX_WORD = 7;
+export const MAX_WORD = 8;
 // Every 5 spelled words the level rises: faster drops, +50 points.
 export const WORDS_PER_LEVEL = 5;
 export const LEVEL_BONUS = 50;
-// Chain bonus: each chained word in a row adds 10 × streak points.
+// Chain bonus: each chained word in a row adds 10 × chain points.
 export const CHAIN_BONUS = 10;
+// CASCADE: every tile that drops down to fill a cleared gap pays 2 points.
+export const CASCADE_PER_TILE = 2;
+
+// FEVER: reaching a chain of 5 (then 10, 15, ...) doubles every point
+// for 12 seconds and turns the board gold.
+export const FEVER_AT_CHAIN = 5;
+export const FEVER_MS = 12000;
+
+// Tools the player can buy with points: HINT lights up a word the tray
+// can spell; SHUFFLE re-deals every tile on the tray.
+export const HINT_COST = 15;
+export const SHUFFLE_COST = 10;
 
 // Scrabble-style letter values: common letters are cheap, rare ones pay.
 export const LETTER_VALUES = {
@@ -42,9 +57,14 @@ export const LETTER_BAG =
   'TTTTTT' + 'LLLL' + 'SSSS' + 'UUUU' + 'DDDD' + 'GGG' + 'BBB' + 'CCC' +
   'MMM' + 'PPP' + 'FFF' + 'HHH' + 'WWW' + 'YYY' + 'VV' + 'KK' + 'J' +
   'X' + 'Q' + 'Z';
-// A wild tile (★) drops about 1 time in 25 and stands for any letter.
+// A wild tile (★) drops about 1 time in 25 and stands for any letter;
+// a gold tile drops about 1 time in 17 and doubles its letter's value.
 export const WILD_CHANCE = 0.04;
+export const GOLD_CHANCE = 0.06;
 export const WILD_LETTER = '★';
+
+// Level titles, shown beside the level and on the end screen.
+export const LEVEL_TITLES = ['WARM-UP', 'ROLLING', 'ON FIRE', 'WORDSMITH', 'CHAIN MASTER'];
 
 // Screens the game moves between.
 export const SCREEN_TITLE = 'title';
