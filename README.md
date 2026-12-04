@@ -26,7 +26,8 @@ node serve.ts
 - **CASCADE.** When a word clears, the tiles above it drop into the gaps — every tile that falls pays +2 points.
 - **FEVER.** Reach a chain of ×5 and FEVER lights for 12 seconds: every point ×2, gold board, gold timer. Chain ×10 lights it again.
 - **Gold and wild tiles.** ✦ gold tiles pay double their letter. ★ wild tiles stand for any letter, including the chain letter when you need a bridge.
-- **Tools.** HINT (−15 points, H key) lights up a word the tray can spell. SHUFFLE (−10 points, S key) re-deals every tile on the tray.
+- **Tools.** HINT (−15 points, 1 key) lights up a word the tray can spell. SHUFFLE (−10 points, 2 key) re-deals every tile on the tray.
+- **Sound.** Every pick, spell, cascade and FEVER has a synth blip, built live in the browser with no audio files. 0 toggles mute.
 - **Game over.** The 90-second clock runs out, or a column fills to the top (stack overflow).
 
 ## Scoring
@@ -47,6 +48,7 @@ longest word, your best chain, and the whole word chain you spelled.
 - `game/src/rules.js` — the rules: word checks, chain, cascade, FEVER, scoring, timer
 - `game/src/lexicon.js` — what counts as a word, wild tiles, best-word finder
 - `game/src/painter.js` — everything drawn on the canvas
+- `game/src/sound.js` — a tiny synth: every pick, spell, cascade and FEVER as a live blip, no audio files
 - `game/src/controls.js` — mouse and keyboard, HINT and SHUFFLE buttons
 - `game/src/scenes.js` — the staged screenshot scenes (`?shot=start|play|chain|end`)
 - `game/src/random.js` — the seeded generator behind the letter rain

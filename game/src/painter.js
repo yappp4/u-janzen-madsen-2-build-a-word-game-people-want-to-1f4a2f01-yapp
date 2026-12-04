@@ -301,7 +301,7 @@ export function createPainter(canvas) {
   const ctx = canvas.getContext('2d');
   return {
     draw(view) {
-      const { round, tray, screen, best, popups } = view;
+      const { round, tray, screen, best, popups, muted } = view;
       // Deep violet gradient + a faint dot grid, so the board pops.
       const gradient = ctx.createLinearGradient(0, 0, 0, VIEW_HEIGHT);
       gradient.addColorStop(0, '#1b1040');
@@ -323,6 +323,7 @@ export function createPainter(canvas) {
       drawSidePanel(ctx, round, tray);
       drawToolButton(ctx, HINT_BUTTON, '💡 HINT  (−15)', round.score >= 15);
       drawToolButton(ctx, SHUFFLE_BUTTON, '🔀 SHUFFLE  (−10)', round.score >= 10);
+      text(ctx, muted ? '♪ sound off — press 0' : '♪ sound on — press 0 to mute', VIEW_WIDTH - 56, 714, 13, MUTED, 'normal', 'right');
       drawPopups(ctx, popups ?? []);
       if (round.levelFlashMs > 0) {
         text(ctx, `LEVEL ${round.level} — ${levelTitle(round)}!`, VIEW_WIDTH / 2, 360, 64, AMBER, 'bold', 'center');
@@ -333,7 +334,7 @@ export function createPainter(canvas) {
           { text: 'from the last letter of the word before it.', size: 26 },
           { text: 'CAT  →  TIGER  →  RAIN  →  NEST  — that is the chain.', size: 24, color: TEAL },
           { text: 'Cleared tiles CASCADE down and pay. Chain ×5 lights FEVER ×2.', size: 20, color: GOLD },
-          { text: 'Click tiles or type letters · Enter spells · H hints · S shuffles', size: 20, color: TEAL },
+          { text: 'Click tiles or type letters · Enter spells · 1 hints · 2 shuffles · 0 sound', size: 20, color: TEAL },
           { text: '★ is wild — any letter.  ✦ gold pays double.  90 seconds.', size: 20, color: PURPLE },
           { text: 'CLICK OR PRESS SPACE TO PLAY', size: 26, color: AMBER },
         ], AMBER);

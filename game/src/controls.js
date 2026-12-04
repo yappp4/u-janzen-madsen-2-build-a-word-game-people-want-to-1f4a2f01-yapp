@@ -20,6 +20,7 @@ export const ACTION_BACKSPACE = 8;
 export const ACTION_CLEAR = 16;
 export const ACTION_HINT = 32;
 export const ACTION_SHUFFLE = 64;
+export const ACTION_MUTE = 128;
 
 function inside(rect, x, y) {
   return x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
@@ -93,10 +94,13 @@ export function createControls(canvas, tray) {
     } else if (key === 'Backspace') {
       actions |= ACTION_BACKSPACE;
       event.preventDefault();
-    } else if (key === 'h' || key === 'H') {
+    } else if (key === '1') {
+      // Digits drive the tools so every letter stays typeable.
       actions |= ACTION_HINT;
-    } else if (key === 's' || key === 'S') {
+    } else if (key === '2') {
       actions |= ACTION_SHUFFLE;
+    } else if (key === '0') {
+      actions |= ACTION_MUTE;
     } else if (/^[a-zA-Z]$/.test(key)) {
       typedLetter = key.toUpperCase();
     }
